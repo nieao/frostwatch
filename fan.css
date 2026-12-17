@@ -1,0 +1,33 @@
+#tower #aim38:not([hidden]){top:max(8px,env(safe-area-inset-top))}
+@media(max-width:620px) and (min-height:551px),(horizontal-viewport-segments:2){#tower.handActive #aim38:not([hidden]){top:auto;bottom:26%}}
+#campaign[data-page="1"]{left:0;top:50%;bottom:auto;transform:translateY(-50%);width:100%;text-align:center;padding:0;max-height:100%;overflow:auto;background:radial-gradient(ellipse,#061222ef,#08152899 55%,transparent 85%)}
+#campaign[data-page="1"] :is(#vision,h2,#prelude,p){display:none}
+#campaign[data-page="1"] #god7{font-size:14px}
+#campaign #patron{--size:min(75vw,59dvh,570px);position:relative;isolation:isolate;display:block;max-width:none;margin:0;width:100%;height:calc(var(--size)*.9 + 45px);pointer-events:auto;touch-action:pan-y;overflow:hidden;user-select:none;-webkit-user-select:none}
+#campaign #patron button,#campaign #patron button:hover{
+ position:absolute;top:0;left:50%;width:var(--size);height:calc(var(--size)*.8889);
+ transform:translateX(calc(-50% + var(--step)*71% + var(--drag,0px))) scale(calc(1 - var(--k)*.29));
+ transition:transform .34s cubic-bezier(.2,.8,.26,1),filter .33s,opacity .3s;
+ opacity:calc(1 - var(--k)*.35);filter:brightness(calc(1 - var(--k)*.22)) drop-shadow(0 0 15px #efce9133);
+ background:none!important;box-shadow:none!important;border:0!important;padding:0;color:transparent;font-size:0;text-shadow:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent
+}
+#campaign #patron button i{display:block;pointer-events:none;position:absolute;inset:0;background:var(--atlas) var(--place)/400% 300%;mask-image:linear-gradient(transparent,#000 4%,#000 68%,transparent 98%);opacity:0}
+#campaign #patron button .court{opacity:1}
+#campaign #patron button .gather{background-image:var(--gather)}
+#campaign #patron button .strike{background-image:var(--strike)}
+#campaign #patron.loaded [aria-current=true] .court{animation:palm 2s both}
+#campaign #patron.loaded [aria-current=true] .strike{animation:castPose 2s both}
+#campaign #patron.loaded [aria-current=true] .gather{animation:pray 2s both}
+@keyframes palm{0%,16%,33%,71%{opacity:0}20%,28%,77%,100%{opacity:1}}
+@keyframes castPose{0%,28%,77%,100%{opacity:0}33%,71%{opacity:1}}
+@keyframes pray{0%,16%{opacity:1}20%,100%{opacity:0}}
+#campaign #patron button:after{content:attr(data-name);position:absolute;bottom:2%;left:0;width:100%;color:#fff5d7;letter-spacing:.15em;font:600 clamp(22px,4vh,42px) STSong,SimSun,serif;text-shadow:0 2px 9px black,0 0 4px #120707}
+#campaign #patron button:not([aria-current=true]):after{display:none}
+#campaign #patron small{display:block;position:absolute;bottom:0;left:50%;transform:translateX(-50%);z-index:8;white-space:nowrap;background:#071528e8;border-radius:5px;padding:5px 10px;font:500 clamp(12px,1.7vw,16px) system-ui}
+#pages7{display:flex;justify-content:center;gap:12px;margin:12px 0 4px}
+#pages7 button{min-width:46px;min-height:44px;background:#0d1e32e8;color:#ffe8ad;font-size:24px;border:1px solid #d6b87c;border-radius:6px}
+#pages7 #accept7{background:linear-gradient(#ffedbf,#d6ab64);font:700 16px system-ui;color:#33231a;min-width:154px}
+@media(max-height:550px),(vertical-viewport-segments:2){#campaign #patron{--size:min(48vw,64dvh,300px);height:calc(var(--size)*.89 + 33px)}#pages7{margin:5px 0}#campaign #patron small{font-size:12px}}
+@media(horizontal-viewport-segments:2){#campaign #patron{--size:318px}}
+@media(vertical-viewport-segments:2){#campaign #patron{--size:220px}}
+@media(prefers-reduced-motion:reduce){#campaign #patron button{transition:none}}

@@ -1,0 +1,41 @@
+#campaign [hidden],#tower .zone7[hidden]{display:none!important}
+#campaign #god7,#campaign #tune7{background:#091828ce;color:#ffedc7;border:1px solid #bc9e664f;border-radius:5px;box-shadow:none;min-height:42px;font:500 16px system-ui;padding:7px 14px}
+#campaign #god7 span,#campaign #god7 small{color:#bdd0df;font-size:13px;display:inline}
+#campaign #god7 span{margin-right:14px}
+#campaign #tune7{margin-top:12px;background:#0c1929a8;font-size:13px;color:#eee2ca}
+#campaign #modes7{margin:18px 0 0;padding:16px;border:1px solid #d1ba875e;background:linear-gradient(130deg,#0a1626ee,#112236bd);border-radius:10px;width:100%;max-width:455px;text-align:left}
+#modes7>div:first-child{font:500 14px system-ui;color:#e9cf9c;letter-spacing:.22em;margin-bottom:12px}
+#campaign #worlds{display:grid;grid-template-columns:1fr;gap:11px}
+#campaign #worlds button{position:relative;overflow:hidden;border:1px solid var(--tint);border-left-width:3px;color:#fff;background:linear-gradient(110deg,#142438,#263b51);padding:15px;text-shadow:0 1px 3px #000;--tint:#97d4ff;border-radius:5px;animation:breath7 3.3s ease-in-out infinite}
+#campaign #worlds #horde38{--tint:#ffcc84;animation-delay:-1.65s;background:linear-gradient(110deg,#2b2125,#51372e)}
+#campaign #worlds button:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#ffeeb32b 50%,transparent 60%);transform:translateX(-100%);animation:flash7 4.8s infinite;pointer-events:none}
+#campaign #worlds #horde38:after{animation-delay:-2.4s}
+#campaign #worlds button:is(:hover,:focus-visible){background:#34536a;transform:translateY(-2px);outline:2px solid #ffeeb3}
+#campaign #worlds i{color:var(--tint)}
+#campaign #worlds span{display:block;font-size:13px;color:#dedfe2}
+@keyframes flash7{0%,45%{transform:translateX(-100%)}90%,100%{transform:translateX(100%)}}
+@keyframes breath7{50%{box-shadow:0 0 14px color-mix(in srgb,var(--tint) 42%,transparent),inset 0 0 8px #ffffff18}}
+#campaign #patron,#campaign #adjust7{margin:12px 0}
+#tower .zone7{position:absolute;pointer-events:auto;z-index:4;left:0;top:0;padding:0;width:var(--d);height:var(--d);min-height:0;border-radius:50%;border:2px solid var(--c);background:radial-gradient(circle,transparent 8%,color-mix(in srgb,var(--c) 33%,transparent));box-shadow:0 0 10px var(--c),inset 0 0 12px var(--c);color:white;transform:translate(-50%,-50%);touch-action:manipulation}
+.zone7 span{position:absolute;white-space:nowrap;left:50%;top:50%;transform:translate(-50%,-50%);background:#081224ed;border:1px solid var(--c);padding:3px 6px;color:#fff;border-radius:5px;font:600 12px system-ui}
+#tower .zone7 span{padding:3px 4px;color:var(--c);text-shadow:0 1px 2px black}
+#tower .zone7.hot span{color:#ffc5b5}
+#tower .zone7:before{content:"";position:absolute;left:50%;top:50%;width:var(--len);height:2px;transform-origin:left;transform:rotate(var(--dir));background:var(--c);pointer-events:none}
+@media(max-width:570px),(max-height:540px){#tower .zone7 span{font-size:11px;padding:2px}}
+@media(max-aspect-ratio:4/5),(horizontal-viewport-segments:2){
+ #campaign #modes7{margin:12px auto 0;padding:12px}
+ #campaign #patron{margin:10px auto}
+ #campaign #worlds button{padding:11px}
+ #campaign #worlds span{font-size:12px}
+ #campaign #vision{width:min(82%,max(90px,calc((100dvh - 490px)*1.03)),340px)}
+}
+@media(max-height:550px),(vertical-viewport-segments:2){
+ #campaign #modes7{margin-top:9px;padding:9px}
+ #campaign #worlds{gap:7px}
+ #campaign #worlds button{padding:8px 10px}
+ #campaign #worlds span{font-size:12px;margin-top:1px}
+ #campaign #god7,#campaign #tune7{min-height:34px;padding:4px 10px}
+ #campaign #tune7{margin-top:6px}
+ #modes7>div:first-child{display:none}
+}
+@media(prefers-reduced-motion:reduce){#campaign #worlds button,#campaign #worlds button:after{animation:none!important}}

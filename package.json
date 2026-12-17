@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "dependencies": {
+    "three": "0.180.0",
+    "esbuild": "0.28.2"
+  },
+  "name": "frostwatch",
+  "version": "8.0.0",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "node bundle.cjs",
+    "test": "node poses.cjs && node props.cjs && node cardtest.cjs && node pacttest.cjs && node ridetest.cjs && node boss.cjs"
+  }
+}

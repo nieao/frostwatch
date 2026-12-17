@@ -1,0 +1,53 @@
+#tower.handActive{container:hand / size;--floor:max(12px,env(safe-area-inset-bottom))}
+#tower #rites38.handDeck{--cw:clamp(60px,7cqw,114px);--ch:calc(var(--cw)*1.44);position:absolute;top:auto;bottom:calc(var(--floor) + 6px);left:50%;right:auto;display:flex;flex-flow:row nowrap;gap:clamp(2px,.34cqw,7px);padding:0;transform:translateX(-50%);background:none;box-shadow:none;border:0;perspective:950px;pointer-events:none}
+#tower #rites38.handDeck button{--shade:#154568;--rim:#f3cf8e;pointer-events:auto;display:block;width:var(--cw);height:var(--ch);padding:0;margin:0;position:relative;background:none;box-shadow:none;border:none;opacity:1;transform:translateY(var(--sag)) rotateZ(var(--fan)) rotateX(7deg);transform-origin:50% 90%;transition:transform .18s ease-out;color:#fff5dc;container-type:inline-size}
+#tower #rites38.handDeck [data-element="1"]{--shade:#503287}
+#tower #rites38.handDeck [data-element="2"]{--shade:#912915}
+#rites38.handDeck .cardFace{position:absolute;inset:0;pointer-events:none;display:block;overflow:hidden;border:1px solid #ffe7ab;border-radius:9% / 6%;background:radial-gradient(ellipse at 51% 44%,color-mix(in srgb,var(--gem) 64%,transparent),transparent 39%),linear-gradient(0deg,#0e101d 17%,var(--shade) 36%,#101326 89%) padding-box,linear-gradient(132deg,#85602d,#fff5c2 23%,#7b4314 47%,#ffe5a5 76%,#724922) border-box;box-shadow:0 5px 8px #0309159c,inset 0 0 0 1px #5c3519,inset 0 0 0 2px #daa161,inset 0 0 14px #070a13;color:var(--gem);transform:rotateY(var(--roll,0deg))}
+#rites38.handDeck .cardFace::after{content:"";position:absolute;inset:0;background:linear-gradient(116deg,transparent calc(var(--beam,16%) - 18%),#fffbd62e var(--beam,16%),transparent calc(var(--beam,16%) + 13%));mix-blend-mode:screen}
+#tower #rites38.handDeck .etch{width:100%;height:100%;position:absolute;inset:0;filter:none}
+#tower #rites38.handDeck strong,#rites38.handDeck .rank,#rites38.handDeck .affinity,#rites38.handDeck .cardKey{position:absolute;display:block;font:700 clamp(11px,16cqw,17px)/1 system-ui;white-space:nowrap;color:#ffeabe;text-shadow:0 1px 2px black}
+#tower #rites38.handDeck strong{left:0;width:100%;bottom:6%;text-align:center;font-size:clamp(10px,17cqw,18px)}
+#rites38.handDeck .rank{top:5%;right:8%;font-size:clamp(8px,14cqw,14px);color:#ffdb83}
+#rites38.handDeck .affinity{top:4%;left:9%;color:var(--gem)}
+#rites38.handDeck .cardKey{left:9%;bottom:24%;color:#fff8d1;font-family:Georgia}
+#tower #rites38.handDeck button b{top:43%;left:50%;transform:translate(-50%,-50%);font:800 clamp(15px,27cqw,24px)/1 Georgia;color:#fff}
+#tower #rites38.handDeck button.cool .cardFace:not(.departing){filter:saturate(.3) brightness(.65)}
+#tower #rites38.handDeck button.cool svg{opacity:.38}
+#tower #rites38.handDeck button.attuned:not(.cool) .cardFace{border-color:var(--gem);box-shadow:0 0 9px var(--gem),inset 0 0 0 2px #9a7349,inset 0 0 9px var(--gem)}
+#tower #rites38.handDeck button.chained:not(.cool) .cardFace{outline:2px solid #ffe095;outline-offset:1px}
+#tower #rites38.handDeck button[aria-pressed=true]{transform:translateY(-12%) scale(1.07);z-index:8}
+#tower #rites38.handDeck button[aria-pressed=true] .cardFace{outline:2px solid ivory;box-shadow:0 0 18px var(--gem),inset 0 0 13px var(--gem)}
+@media(hover:hover){#tower #rites38.handDeck button:enabled:hover{transform:translateY(-9%) scale(1.09);z-index:9}}
+#tower.handActive #tdPanel{bottom:var(--floor);left:auto;right:var(--pad);transform:none;max-width:25cqw;padding:8px}
+#tower.handActive #tdPanel .row{flex-wrap:wrap;gap:4px}
+#tower.handActive #tdPanel button{padding:0 9px}
+#tower.handActive #orbitbar{width:20cqw;max-width:218px;bottom:var(--floor);display:grid;grid-template-columns:repeat(3,1fr)}
+#tower.handActive #orbitbar button{width:auto;padding:0 4px}
+@container hand (max-width:1099px){
+ #tower #rites38.handDeck{--cw:clamp(47px,7cqw,75px)}
+ #tower.handActive #tdPanel{right:5px;max-width:26cqw}
+ #tower.handActive #tdPanel button{padding:0 4px}
+ #tower.handActive #orbitbar{left:6px;transform:none;grid-template-columns:repeat(2,1fr);max-width:125px}
+}
+@container hand (max-height:550px) and (min-width:640px){
+ #tower #rites38.handDeck{--cw:clamp(46px,6.9cqw,68px);left:45%;bottom:max(17px,env(safe-area-inset-bottom))}
+ #tower.handActive #tdPanel{right:5px;max-width:26cqw;width:26cqw;padding:5px;bottom:max(6px,env(safe-area-inset-bottom))}
+ #tower.handActive #orbitbar{left:6px;max-width:103px;bottom:6px}
+ #tower.handActive #tdPanel .row{display:flex;flex-wrap:wrap}
+ #tower.handActive #tdPanel button{padding:0 5px;min-height:39px}
+}
+@container hand (max-width:639px) or (max-aspect-ratio:4/5){
+ #tower #rites38.handDeck{--cw:clamp(45px,15cqw,74px);left:50%;bottom:calc(var(--floor) + 4px)}
+ #tower.handActive #orbitbar{left:50%;right:auto;top:calc(66px + env(safe-area-inset-top));bottom:auto;transform:translateX(-50%);width:max-content;max-width:98%;display:flex;flex-flow:row nowrap;gap:3px}
+ #tower.handActive #orbitbar button{padding:0 4px;min-width:42px}
+ #tower.handActive #company41{top:calc(122px + env(safe-area-inset-top))}
+ #tower.handActive #tdPanel{left:50%;right:auto;transform:translateX(-50%);bottom:calc(var(--floor) + min(22cqw,108px) + 15px);max-width:97%;width:max-content;padding:6px}
+ #tower.handActive #tdPanel button{min-height:42px;padding:0 6px}
+ #tower.handActive #tdPanel #choices{flex-wrap:nowrap}
+ #tower.handActive #tdPanel #brief{margin-bottom:3px}
+ #tower.handActive #aim38:not([hidden]){top:calc(173px + env(safe-area-inset-top))}
+}
+@media(prefers-reduced-motion:reduce){#tower #rites38.handDeck button{transition:none}#tower #rites38.handDeck .cardFace{transform:none}}
+
+

@@ -1,0 +1,77 @@
+<style>
+#arrival{position:fixed;inset:0;z-index:99999;display:grid;align-items:center;justify-items:center;background:radial-gradient(ellipse at 76% 13%,#4a5866 0,#1a3044 37%,#091626 89%);font:16px/1.65 system-ui;letter-spacing:.02em;color:#f3f5f9}
+#arrival article{width:min(510px,89vw);padding:12px 0}
+#arrival h2{font:500 clamp(32px,6vw,54px) STSong,serif;color:#ffedc9;letter-spacing:.14em;margin:6px 0 22px}
+#arrival i{color:#efca86;font:14px Georgia;letter-spacing:.24em}
+#arrival p{margin:9px 0;font-size:clamp(13px,2.8vw,16px)}
+#arrival b{font-weight:600;color:#ffde9f;margin-right:14px}
+#arrival progress{display:block;appearance:none;width:100%;margin:28px 0 8px;height:4px;border:0;background:#91bdd344;accent-color:#eac783}
+#arrival progress::-webkit-progress-bar{background:#91bdd344}
+#arrival progress::-webkit-progress-value{background:#ffdc99}
+#arrival output{display:block;font:13px/1.6 system-ui;color:#d6e4ed;font-variant-numeric:tabular-nums}
+#arrival button{padding:8px 20px;cursor:pointer}
+@media(max-height:470px),(vertical-viewport-segments:2){#arrival h2{font-size:30px;margin:0 0 8px}#arrival p{margin:4px 0;font-size:14px}#arrival progress{margin-top:14px}}
+@media(horizontal-viewport-segments:2){#arrival{right:0;justify-items:start;padding-left:3vw}#arrival article{width:42vw}}
+@media(vertical-viewport-segments:2){#arrival{align-items:start;padding-top:3vh}}
+</style>
+<style>
+#arrival{background:radial-gradient(ellipse at 71% 41%,#34465a 0,#15283a 40%,#08121f 91%);overflow:auto}
+#arrival article{position:relative;width:min(91vw,1050px);padding-right:min(46vw,530px)}
+#arrival .spread{position:absolute;right:0;top:50%;transform:translateY(-50%);width:46%;display:flex;justify-content:center;perspective:1100px;filter:drop-shadow(0 14px 14px #030a13aa)}
+#arrival .sample{position:relative;width:32%;aspect-ratio:100/144;transform-origin:center bottom;color:var(--glint);transform:rotate(var(--tilt)) translateY(6%);animation:floatHand 4s ease-in-out infinite alternate}
+#arrival .sample:nth-child(2){margin:0 -5%;z-index:2;transform:translateY(-6%);animation-delay:-1.5s}
+#arrival .face{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,currentColor 68%,transparent),transparent 44%),linear-gradient(0deg,#090f19 12%,var(--pigment) 41%,#11172a 90%);border-radius:8%/6%;box-shadow:inset 0 0 0 1px #ffdf95,inset 0 0 0 3px #795630,inset 0 0 0 4px #d9be7a,0 7px 18px #050914be;overflow:hidden;container-type:inline-size}
+#arrival .etch{position:absolute;inset:0;width:100%;height:100%}
+#arrival .sample small,#arrival .sample em,#arrival .sample strong{position:absolute;left:9%;top:4%;font:600 12cqw/1.2 STSong,serif;text-shadow:0 2px 2px #080f19}
+#arrival .sample em{left:auto;right:9%;font:10cqw Georgia;color:#ffe2a3}
+#arrival .sample strong{left:0;top:auto;bottom:6%;width:100%;text-align:center;font-size:15cqw;letter-spacing:.1em;color:#ffedc6}
+#arrival .face:after{content:"";position:absolute;inset:0;background:linear-gradient(116deg,transparent 36%,#fffdde44 49%,transparent 62%);background-size:330% 100%;animation:foil 4.8s ease-in-out infinite;animation-delay:var(--lag)}
+@keyframes foil{0%,10%{background-position:100% 0}60%,100%{background-position:0% 0}}
+@keyframes floatHand{to{translate:0 -5px}}
+@media(prefers-reduced-motion:reduce){#arrival .face:after,#arrival .sample{animation:none}}
+@media(max-aspect-ratio:6/5),(horizontal-viewport-segments:2){
+ #arrival article{width:min(88vw,500px);padding:12px 0}
+ #arrival .spread{position:relative;transform:none;width:min(94%,55vh,400px);margin:32px auto 40px}
+ #arrival h2{margin:2px 0 12px}#arrival i,#arrival h2{text-align:center;display:block}
+}
+@media(max-height:460px),(vertical-viewport-segments:2){
+ #arrival article{width:92vw;padding:6px 42vw 6px 0}
+ #arrival .spread{position:absolute;transform:translateY(-50%);width:42%;margin:0}
+ #arrival p{font-size:clamp(12px,1.6vw,14px)}
+ #arrival i,#arrival h2{text-align:left}
+}
+@media(horizontal-viewport-segments:2){#arrival article{width:43vw;padding:12px 0}#arrival .spread{position:relative;transform:none;width:92%;margin:28px auto 36px}}
+</style>
+<div id=arrival><article><i>FROSTWATCH　 /　 VII</i><h2>霜雪花园</h2><div class=spread id=loadHand></div><p><b>选神</b>霜系帮其他牌回手，雷系加快本牌，焰系加伤。</p><p><b>布防</b>点城墙或空地部署小队，守住四座城门。</p><p><b>出牌</b>先用冰雷冻住敌群，再接天雷打出双倍伤害。</p><progress id=loadBar value=0 max=100 aria-label="场景载入"></progress><output id=loadMsg>正在接收雪景与城防数据…</output><button hidden id=retryLoad onclick="location.reload()">重新载入</button></article></div>
+<script>
+(()=>{
+ CARD_ART
+ document.getElementById('loadHand').innerHTML=[5,1,3].map((k,i)=>{
+  const name=['冰雷','天雷','天火'][i]
+  return '<div class="sample" style="--glint:'+inks[i]+';--tilt:'+((i-1)*12)+'deg;--pigment:'+['#154568','#503287','#912915'][i]+';--lag:'+(-.42*i)+'s"><div class="face">'+painting(k).replaceAll('d'+k+'ice','intro'+k+'ice')+'<small>'+tags[i]+'</small><em>'+['★★','★★★','★★'][i]+'</em><strong>'+name+'</strong></div></div>'
+ }).join('')
+ const box=document.getElementById('arrival'),bar=document.getElementById('loadBar'),msg=document.getElementById('loadMsg')
+ const waits={},assets={},chunks=[]
+ let received=0,full=TOTALCORE,finished=false
+ const mark=(p,s)=>{if(finished)return;bar.value=p;msg.value=s}
+ const fail=e=>{if(!finished){msg.value='加载中断，请检查网络或浏览器的 WebGL 2 支持。';document.getElementById('retryLoad').hidden=false}console.error(e)}
+ const watch=setInterval(()=>{if(!finished&&performance.now()-last>15000)document.getElementById('retryLoad').hidden=false},4000)
+ let last=performance.now()
+ window.frostBoot={
+ part(b){chunks.push(b);received+=b.length;last=performance.now();mark(78*received/full,'接收首屏　'+Math.floor(100*received/full)+'%　·　'+(received/1e6).toFixed(2)+' / '+(full/1e6).toFixed(2)+' MB')},
+ async run(){try{
+  mark(79,'首屏已收到　·　正在解压引擎')
+  await new Promise(r=>setTimeout(r,0))
+  const bytes=chunks.map(s=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a});chunks.length=0
+  const source=await new Response(new Blob(bytes).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+  mark(82,'正在准备城堡与雪地')
+  Function(source)()
+ }catch(e){fail(e)}},
+ texture(n,total){last=performance.now();mark(82+14*n/total,n===total?'正在绘制第一帧…':'解码雪景材质　'+n+' / '+total)},
+ finish(){requestAnimationFrame(()=>requestAnimationFrame(()=>{finished=true;clearInterval(watch);bar.value=100;box.remove();performance.mark('winter-menu')}))},
+ fail,
+ give(key,data){assets[key]=data;waits[key]?.resolve(data);delete waits[key];performance.mark('winter-'+key)},
+ get(key){if(assets[key])return Promise.resolve(assets[key]);if(!waits[key]){const w=waits[key]={};w.promise=new Promise(r=>w.resolve=r)}return waits[key].promise}
+ }
+})()
+</script>

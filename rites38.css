@@ -1,0 +1,27 @@
+#worlds #horde38{background:linear-gradient(115deg,#50213bf5,#321e42ee 65%,#673020ee);border-color:#ffcb73;color:#fff1be}
+#tower #tdPanel,#tower #ledger{z-index:5}
+#rites38{position:absolute;z-index:7;top:50%;right:var(--pad);transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;padding:6px;border:1px solid #d7a767;border-radius:20px;background:linear-gradient(150deg,#253557ed,#10162aee 72%);box-shadow:0 4px 15px #08092377,inset 0 0 0 2px #463553}
+#rites38 button{padding:3px;display:grid;align-content:center;justify-items:center;position:relative;width:66px;height:65px;gap:2px;color:#fffbeb;line-height:1.2;border:1px solid color-mix(in srgb,var(--gem) 52%,#131938);border-radius:14px;background:radial-gradient(ellipse at top,color-mix(in srgb,var(--gem) 30%,#192748),#192039 84%);font-size:13px}
+#rites38 svg{width:28px;height:28px;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--gem) 42%,transparent))}
+#rites38 button:disabled{opacity:.88;cursor:default}
+#rites38 button[aria-pressed=true],#rites38 button:enabled:hover{box-shadow:0 0 10px #ffd77485,inset 0 0 0 1px #ffe4a0;border-color:#ffe8a2;background:linear-gradient(150deg,#825734,#36213c)}
+#rites38 b{position:absolute;top:4px;left:50%;transform:translateX(-50%);font:800 17px/28px system-ui;color:#fff1ce;text-shadow:0 1px 3px #02081a}
+#rites38 button.cool svg{opacity:.23}
+#aim38:not([hidden]){position:absolute;z-index:9;top:12%;left:50%;transform:translateX(-50%);font-size:14px;white-space:nowrap;background:#141a35ee;border-color:#ffdc8e;color:#ffe3a3}
+.casting38 #pads,.casting38 #tdmsg,.casting38 #filmTitle{visibility:hidden}
+@media(vertical-viewport-segments:2),(max-height:550px),(max-aspect-ratio:4/5),(horizontal-viewport-segments:2){
+ #rites38{flex-direction:row;top:max(65px,calc(env(safe-area-inset-top) + 52px));right:auto;left:50%;transform:translateX(-50%);gap:4px;padding:4px;border-radius:16px}
+ #rites38 button{width:clamp(48px,14vw,61px);height:53px;font-size:12px;gap:1px;border-radius:12px}
+ #rites38 svg{width:23px;height:23px}
+ #rites38 b{top:2px}
+ #aim38:not([hidden]),#tower #tdmsg:not(:empty),#tower.cinema #filmTitle{top:max(134px,calc(env(safe-area-inset-top) + 120px))}
+}
+@media(max-height:550px) and (min-aspect-ratio: 3/2),(vertical-viewport-segments:2){
+ #rites38{top:max(5px,env(safe-area-inset-top));left:53%}
+ #rites38 button{width:51px;height:47px}
+ #rites38 svg{width:21px;height:21px}
+ #aim38:not([hidden]),#tower #tdmsg:not(:empty),#tower.cinema #filmTitle{top:max(66px,calc(env(safe-area-inset-top) + 61px))}
+}
+@media(max-height:465px){#worlds #horde38 span,#campaign p{display:none}#worlds button{padding:4px 10px}#campaign #mapHome{margin-top:4px;min-height:36px;padding:2px 16px}}
+@media(max-height:370px){#worlds span{display:none}#campaign{max-height:98%;overflow:auto}}
+

@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+.env*
+*.log
+*.zip
+*.exe
+*.obj
+*.o
+*.webm
+*.mp4
+/*.jpg
+.DS_Store

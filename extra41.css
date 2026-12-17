@@ -1,0 +1,40 @@
+#campaign h2{display:inline-block;font-size:clamp(22px,3vw,38px)}
+#diff41{display:inline-flex;vertical-align:middle;margin:-8px 0 0 15px;padding:3px;background:#181c35ee;border-radius:16px}
+#diff41 button{min-height:36px;font-size:13px;padding:0 13px;background:transparent;border:0;border-radius:13px}
+#diff41 button[aria-pressed=true]{color:#361e11;background:linear-gradient(#ffe59a,#dfa047)}
+#company41,#skip41{position:absolute;z-index:10;left:var(--pad);top:max(78px,calc(env(safe-area-inset-top) + 64px));border-color:#ffc672;background:linear-gradient(#374567,#161c39);font-size:14px;color:#ffe2a3;padding:0 14px}
+#roster41{pointer-events:auto;position:absolute;z-index:25;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid #eeb868;border-radius:21px;background:linear-gradient(140deg,#293d5c,#101429 73%);padding:8px 12px 12px;width:min(350px,95%);box-shadow:inset 0 0 0 3px #34273d,0 12px 26px #08061e99}
+#roster41 header,#roster41>div{display:flex;align-items:center;justify-content:space-between;gap:9px}
+#roster41 header{font-size:17px;color:#ffe1a2}
+#roster41 small{display:block;letter-spacing:0;font:500 12px/1.6 system-ui;color:#d7e4fb}
+#roster41 header button{padding:0;background:transparent;font-size:23px;border:none}
+#roster41>div{padding:7px 0;border-top:1px solid #dad6ff2e}
+#roster41>div div{flex:1}
+#roster41 i{font:28px system-ui;color:#fff1a2;width:43px;text-align:center;background:#52617e55;border-radius:13px}
+#roster41 progress{display:block;height:7px;width:88%;accent-color:#76efc8}
+#roster41>div button{padding:0 11px;color:#341f24;border-radius:12px;background:linear-gradient(#ffeec5,#efaf54);font-size:13px}
+#roster41>div button:disabled{opacity:.56}
+#tower.replaying>*:not(#skip41){visibility:hidden}
+#tower.replaying #skip41{left:50%;top:auto;bottom:7%;transform:translateX(-50%);white-space:nowrap}
+#rite6 strong{font-size:12px;white-space:nowrap}
+#tower #rite6{background:radial-gradient(ellipse at top,#a9436c,#451c43);border-color:#ffa0b0}
+#tower #rite6[aria-pressed=true]{border-color:#fff5a4}
+@media(max-height:550px),(max-aspect-ratio:4/5),(horizontal-viewport-segments:2),(vertical-viewport-segments:2){
+ #rites38{gap:3px}
+ #rites38 button{width:clamp(44px,14vw,59px)}
+ #rite6 strong{font-size:11px}
+ #company41{top:calc(132px + env(safe-area-inset-top));left:8px;padding:0 9px;font-size:12px}
+ #campaign h2{margin:4px 0}
+}
+@media(max-height:550px) and (min-aspect-ratio:3/2),(vertical-viewport-segments:2){
+ #rites38{left:50%;top:5px}#rites38 button{width:50px}
+ #company41{top:96px;left:8px;padding:0 7px}
+ #campaign #diff41 button{min-height:30px}
+ #campaign #worlds{gap:3px}
+ #campaign #worlds span{display:none}
+ #campaign #worlds button{min-height:43px}
+}
+@media(max-width:670px) and (max-height:550px){#rites38{top:55px}#company41{top:65px;left:5px}#tower #tdmsg,#tower #filmTitle{top:116px!important}}
+@media(max-width:349px){#rites38 button{width:44px}#rites38{gap:2px}#rite6 strong{font-size:10px}}
+@media(max-height:355px){#roster41>div{padding:4px 0}#tower #orbitbar button{min-height:36px}}
+

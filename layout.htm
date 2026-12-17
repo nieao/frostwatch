@@ -1,0 +1,67 @@
+<!doctype html><html data-nfs-off lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>霜雪花园 VII · 飞车围城</title><!-- LICENSE -->
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#121434;color:#fff5d7;font:600 15px system-ui;overflow:hidden}canvas,main,#shade{position:fixed;inset:0;width:100%;height:100%}
+main{height:100%;--pad:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));pointer-events:none}
+#shade{background:radial-gradient(ellipse at center,transparent 50%,#09092c69),linear-gradient(90deg,#080c28e8,transparent 61%)}
+button{cursor:pointer;pointer-events:auto;font:inherit;min-width:44px;min-height:44px;color:inherit;background:#141632d9;border:1px solid #fff5ce75;border-radius:50px;padding:0 16px}button:active{transform:scale(.94)}button:hover{border-color:#ffe09e}
+#intro{position:absolute;left:8%;top:48%;transform:translateY(-45%);text-shadow:0 3px 14px #16102c}
+small{color:#ffda89;letter-spacing:4px;font:600 12px Georgia}
+h1{font:900 clamp(50px,6.4vw,120px)/1.15 SimSun,serif;margin:18px 0 20px;letter-spacing:.03em}
+p{line-height:1.9;font-size:14px;font-weight:500;margin:0 0 24px}
+#play{background:linear-gradient(#ffe8ab,#f6ae57);color:#371f29;font-size:17px;padding:0 32px;height:56px;box-shadow:0 6px 30px #ff921b38;border-color:#fff0c0}
+#tools,#bars,#wave,#actions,#stick,#msg{position:absolute}
+#tools{right:var(--pad);top:max(14px,env(safe-area-inset-top));display:flex;gap:6px}
+#tools button{padding:0 10px}
+#bars,#wave{top:max(14px,env(safe-area-inset-top));background:#111327dc;border-radius:15px;padding:10px 16px;font-size:13px}
+#bars{left:var(--pad)}meter{margin-left:10px;width:clamp(84px,11vw,200px);height:14px}meter::-webkit-meter-optimum-value{background:#78eac6}#gate::-webkit-meter-optimum-value{background:#ffcf72}
+#wave{left:50%;transform:translateX(-50%);text-align:center}
+#actions{bottom:max(24px,env(safe-area-inset-bottom));right:var(--pad);display:flex;align-items:end;gap:10px}
+#actions button{width:70px;height:70px;padding:0;border:2px solid #9fdcfd;font-size:15px;box-shadow:0 3px 18px #10142696}#actions #burst{height:88px;width:88px;background:radial-gradient(#ad6638,#562b49);border-color:#ffdb85;font-size:19px}
+#actions button.wait{filter:grayscale(.85);opacity:.75}
+#stick{bottom:max(22px,env(safe-area-inset-bottom));left:var(--pad);width:116px;height:116px;pointer-events:auto;border-radius:99px;border:2px solid #fff7;background:#13153473;display:grid;place-items:center}#stick b{width:47%;height:47%;border-radius:100%;background:#fff9;border:1px solid white}
+#msg{left:50%;top:15%;transform:translateX(-50%);text-shadow:1px 2px 4px #160824;color:#ffe291;white-space:nowrap;font-size:18px}
+[hidden]{display:none!important}
+@media(max-aspect-ratio:4/5),(horizontal-viewport-segments:2){
+#shade{background:linear-gradient(0deg,#080c28 1%,#080c28aa 26%,transparent 60%)}
+#intro{top:auto;bottom:max(5%,env(safe-area-inset-bottom));left:0;width:100%;transform:none;text-align:center}h1{font-size:clamp(40px,12vw,70px);margin:8px 0}p{font-size:13px;margin-bottom:12px}
+#actions{display:grid;grid-template-columns:60px 74px;gap:6px}#actions button{width:60px;height:60px;font-size:13px}#actions #burst{grid-column:2;grid-row:1/3;align-self:center;width:74px;height:74px;font-size:16px}
+#stick{width:102px;height:102px}#wave{top:80px;left:var(--pad);transform:none;padding:4px 12px}#msg{top:20%}
+}
+@media(max-height:500px),(vertical-viewport-segments:2){h1{font-size:44px;margin:8px 0}p{margin-bottom:12px;font-size:13px}#play{height:46px}#actions button{height:56px;width:56px;font-size:13px}#actions #burst{width:68px;height:68px;font-size:15px}#stick{width:92px;height:92px}#msg{top:21%}}
+@media(horizontal-viewport-segments:2){main,canvas,#shade{width:env(viewport-segment-width 0 0)}}@media(vertical-viewport-segments:2){main,canvas,#shade{height:env(viewport-segment-height 0 0)}}
+#msg:not(:empty){background:#15152ecf;padding:6px 12px;border-radius:20px;font-size:14px}#marker{position:absolute;top:0;left:0;font-size:14px;color:#ffdd68;text-shadow:0 1px 3px #432010}#tips{position:absolute;bottom:5%;font-size:13px;left:50%;transform:translateX(-50%);white-space:nowrap;text-shadow:0 1px 4px #141231}
+@media(max-aspect-ratio:4/5),(horizontal-viewport-segments:2){#tips{bottom:25%}}@media(max-height:500px),(vertical-viewport-segments:2){#tips{display:none}}
+@media(horizontal-viewport-segments:2){h1{font-size:46px}#intro{bottom:3%}}@media(vertical-viewport-segments:2){h1{font-size:40px}}
+EXTRACSS
+#campaign h2{font-family:STSong,SimSun,serif;letter-spacing:.14em;color:#fff9e8;font-weight:500;text-shadow:0 2px 14px #051220}
+#campaign #worlds button,#campaign #waterCam,#campaign #mapHome,#campaign #diff41 button{background:#102130dc;border:1px solid #b1c8d061;border-radius:5px;color:#edf6ff;box-shadow:none}
+#campaign #diff41 [aria-pressed=true],#campaign #worlds button:hover{background:#eee0be;color:#152332}
+#worlds button:hover span{color:inherit}
+#campaign #waterCam,#campaign #mapHome{font-size:13px;padding:8px 15px}
+#campaign p{color:#fff;text-shadow:0 1px 3px #112}
+#intro:not([hidden]) #extras,#defend{display:none!important}
+#shade{background:linear-gradient(90deg,#06111ec7,transparent 63%)}
+@media(max-aspect-ratio:4/5){#shade{background:linear-gradient(0deg,#071622f5,transparent 65%)}}
+
+</style>
+<canvas></canvas><main><div id=shade></div>
+<section id=intro><small>✦　STARLIGHT KINGDOM　✦</small><h1>霜雪花园</h1><p id=detail>正在载入冬日围城…</p>
+<div class=row><button id=play disabled>载入中…</button><button id=defend>环城塔防</button></div>
+<div id=extras class=row><button id=visit>漫游乐园</button><button id=trials>城堡剧场</button><button id=album>角色图鉴</button></div>
+<button hidden id=mapAgain>选择地图</button><button id=leave hidden>返回主菜单</button></section>
+<section id=chooser hidden><small>THEATRE　 /　09</small><h2>城堡剧场</h2><div id=entries></div><button id=backToMenu>返回</button></section>
+<section id=albumView hidden><small id=number></small><h2 id=actorName></h2><p id=power></p><div id=poses class=row><button>待机</button><button>行走</button><button>挥掌</button><button>受击</button></div><div class=row><button id=prev>‹　上一位</button><button id=next>下一位　›</button><button id=home>返回</button></div></section>
+<section id=campaign hidden><div id=prelude>FROSTWATCH　 /　 VIII</div><h2>霜雪花园</h2><div id=diff41><button aria-pressed=true>轻松</button><button aria-pressed=false>标准</button></div><div id=worlds></div><p>小队自动出击 · 点空地驻防 · 点技能再点敌群</p><button id=mapHome>间接光　开</button> <button id=waterCam>湖畔近景</button></section>
+<section id=tower hidden>
+<div id=ledger><span id=round></span><strong id=cash></strong><span id=wall></span></div>
+<div id=orbitbar><button id=orbitLeft aria-label="左转九十度">↶</button><button id=lens>全景</button><button id=cinema aria-pressed="false">电影</button><button id=follow>跟车</button><button id=centerCam aria-label="重置视角">复位</button><button id=orbitRight aria-label="右转九十度">↷</button></div>
+<div id=filmTitle></div><div id=punchline aria-hidden=true></div><div id=compass><i id=bearing0></i><i id=bearing1></i><i id=bearing2></i><i id=bearing3></i></div><div id=tdmsg></div>
+<div id=tdPanel><div id=brief></div><div id=forecast></div><div id=choices class=row></div><div id=controls class=row>
+<button id=rate>1×</button><button id=mend hidden>修门</button><button id=assist>增援</button><button id=express title="出怪加快，守住多得 32 金币">加急 +32</button><button id=send>迎战</button></div></div>
+</section>
+<div id=hud hidden><div id=marker>▼</div><div id=tips></div><div id=bars>守卫<meter id=hp max=100></meter><br>城门<meter id=gate max=100></meter></div><div id=wave></div><div id=msg></div>
+<div id=stick><b></b></div><div id=actions><button id=use>机关</button><button id=dash>冲刺</button><button id=burst>星爆</button></div></div>
+<dialog id=prefs><form method=dialog><h2>声音与画面</h2><label for=volumeQ>配乐音量 <output id=dbQ></output></label><input type=range min=0 max=90 step=1 id=volumeQ><label for=renderQ>渲染画质</label><select id=renderQ><option value=auto>自动适应帧率</option><option value=quality>精细</option><option value=balanced>均衡</option><option value=speed>流畅</option></select><button>完成</button></form></dialog><div id=tools><button id=customQ hidden>设置</button><button id=sound>静音</button><button id=pause hidden>暂停</button></div></main>
+STREAM_GAME<script type="application/octet-stream" id="parkData">PARKBODY</script></html>
+
+
